@@ -99,11 +99,11 @@ const Navbar = () => {
               <Home className="h-5 w-5 text-white" />
               
             </motion.div>
-            <div className="ml-3">
-              <span className="text-xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
+            <div className="ml-2 sm:ml-3">
+              <span className="text-lg sm:text-xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
                 BuildEstate
               </span>
-              <div className="text-xs text-gray-500 font-medium">Admin Panel</div>
+              <div className="text-xs text-gray-500 font-medium hidden sm:block">Admin Panel</div>
             </div>
           </Link>
           

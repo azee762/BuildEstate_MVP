@@ -311,33 +311,33 @@ const Dashboard = () => {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="min-h-screen pt-24 px-4 bg-gradient-to-br from-gray-50 via-white to-gray-50"
+      className="min-h-screen pt-20 sm:pt-24 px-3 sm:px-4 lg:px-6 bg-gradient-to-br from-gray-50 via-white to-gray-50"
     >
       <div className="max-w-7xl mx-auto">
         {/* Enhanced Header */}
         <motion.div 
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-8 gap-4"
+          className="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-6 sm:mb-8 gap-4"
         >
-          <div>
-            <h1 className="text-4xl font-bold bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent mb-2">
+          <div className="w-full lg:w-auto">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent mb-2">
               Dashboard Overview
             </h1>
-            <p className="text-lg text-gray-600 flex items-center gap-2">
-              <Clock className="w-5 h-5" />
-              Welcome back! Here&apos;s what&apos;s happening with your properties
+            <p className="text-sm sm:text-base lg:text-lg text-gray-600 flex flex-wrap items-center gap-2">
+              <Clock className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
+              <span className="break-words">Welcome back! Here&apos;s what&apos;s happening with your properties</span>
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full lg:w-auto">
             {/* Time Range Selector */}
             <div className="flex items-center bg-white rounded-lg shadow-sm border p-1">
               {['7', '30', '90'].map((days) => (
                 <button
                   key={days}
                   onClick={() => setTimeRange(days)}
-                  className={`px-4 py-2 text-sm font-medium rounded-md transition-all duration-200 ${
+                  className={`px-2 sm:px-3 lg:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-medium rounded-md transition-all duration-200 ${
                     timeRange === days
                       ? 'bg-blue-500 text-white shadow-sm'
                       : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
@@ -352,12 +352,13 @@ const Dashboard = () => {
             <button
               onClick={fetchStats}
               disabled={refreshing}
-              className="px-4 py-2 bg-white border border-gray-200 text-gray-700 rounded-lg 
+              className="px-3 sm:px-4 py-1.5 sm:py-2 bg-white border border-gray-200 text-gray-700 rounded-lg 
                 hover:bg-gray-50 hover:border-gray-300 transition-all duration-200 
-                flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
+                flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-sm text-xs sm:text-sm"
             >
-              <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin' : ''}`} />
-              {refreshing ? 'Updating...' : 'Refresh'}
+              <RefreshCw className={`w-3 h-3 sm:w-4 sm:h-4 ${refreshing ? 'animate-spin' : ''}`} />
+              <span className="hidden sm:inline">{refreshing ? 'Updating...' : 'Refresh'}</span>
+              <span className="sm:hidden">{refreshing ? '...' : '↻'}</span>
             </button>
           </div>
         </motion.div>

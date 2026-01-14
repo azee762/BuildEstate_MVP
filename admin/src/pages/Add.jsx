@@ -136,9 +136,9 @@ const PropertyForm = () => {
   };
 
   return (
-    <div className="min-h-screen pt-32 px-4 bg-gray-50">
-      <div className="max-w-2xl mx-auto rounded-lg shadow-xl bg-white p-6">
-        <h2 className="text-2xl font-bold text-gray-900 mb-6">Add New Property</h2>
+    <div className="min-h-screen pt-20 sm:pt-24 lg:pt-32 px-3 sm:px-4 bg-gray-50">
+      <div className="max-w-2xl mx-auto rounded-lg shadow-xl bg-white p-4 sm:p-6">
+        <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4 sm:mb-6">Add New Property</h2>
         
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Basic Information */}
@@ -173,7 +173,7 @@ const PropertyForm = () => {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="type" className="block text-sm font-medium text-gray-700">
                   Property Type
@@ -217,7 +217,7 @@ const PropertyForm = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="price" className="block text-sm font-medium text-gray-700">
                   Price
@@ -250,7 +250,7 @@ const PropertyForm = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <label htmlFor="beds" className="block text-sm font-medium text-gray-700">
                   Bedrooms
